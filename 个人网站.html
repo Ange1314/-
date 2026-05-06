@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0">
+<title>Pauline Osmont - Freelance UI/UX Designer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#191919;--white:#fff;--white-40:rgba(255,255,255,.4);--white-50:rgba(255,255,255,.5);--white-60:rgba(255,255,255,.6);--white-20:rgba(255,255,255,.2);
+  --green1:#30FF44;--green2:#00FFC2;--dark-gray:#474747;--gray:#6B6B6B;
+  --ease:cubic-bezier(.91,.03,.12,1);
+  --font:'Inter',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--white);overflow-x:hidden;cursor:none;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+
+/* Custom Cursor */
+.cursor{position:fixed;width:20px;height:20px;border:1.5px solid var(--white-60);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s,background .2s;mix-blend-mode:difference}
+.cursor.hover{width:50px;height:50px;border-color:var(--green1);background:rgba(48,255,68,.08)}
+.cursor-dot{position:fixed;width:5px;height:5px;background:var(--white);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%)}
+
+/* Ambient Background */
+.ambient{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+.ambient-orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:.08}
+.ambient-orb:nth-child(1){width:600px;height:600px;background:var(--green1);top:-200px;right:-100px;animation:float1 20s ease-in-out infinite}
+.ambient-orb:nth-child(2){width:400px;height:400px;background:var(--green2);bottom:-100px;left:-100px;animation:float2 25s ease-in-out infinite}
+.ambient-orb:nth-child(3){width:300px;height:300px;background:#3b5bdb;top:50%;left:50%;animation:float3 18s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,60px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,-80px)}}
+@keyframes float3{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-30%,-30%)}}
+
+/* Header */
+.header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 30px;display:flex;justify-content:space-between;align-items:flex-start;font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--white-60);transform:translateY(0);transition:transform .6s cubic-bezier(.91,.03,.12,1)}
+.header-left{display:flex;align-items:center;gap:0;position:relative;z-index:10;align-self:center}
+.header-center{display:flex;align-items:center;justify-content:center;flex:1;align-self:center}
+.header::before{content:'';position:absolute;top:0;left:0;width:100%;height:200%;background:linear-gradient(to bottom,hsla(0,0%,10%,1) 0%,hsla(0,0%,10%,.988) 8.3%,hsla(0,0%,10%,.953) 16.3%,hsla(0,0%,10%,.899) 24%,hsla(0,0%,10%,.829) 31.5%,hsla(0,0%,10%,.747) 38.8%,hsla(0,0%,10%,.657) 45.9%,hsla(0,0%,10%,.56) 52.7%,hsla(0,0%,10%,.462) 59.3%,hsla(0,0%,10%,.365) 65.7%,hsla(0,0%,10%,.273) 71.9%,hsla(0,0%,10%,.188) 77.8%,hsla(0,0%,10%,.116) 83.6%,hsla(0,0%,10%,.058) 89.3%,hsla(0,0%,10%,.018) 94.7%,hsla(0,0%,10%,0) 100%);pointer-events:none;user-select:none}
+.logo{position:relative;z-index:10;display:flex;align-items:center;color:var(--white);letter-spacing:.04em;font-size:14px;font-weight:500}
+.logo img,.logo svg{margin-right:12px;width:24px;height:24px}
+.header-nav{display:flex;gap:30px}
+.header-nav a{position:relative;display:inline-flex;line-height:1;color:var(--white-60);transition:color .3s var(--ease);overflow:visible;align-items:center}
+.header-nav a::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:1px;background-image:linear-gradient(to right,var(--green1),var(--green2));transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);z-index:-1}
+.header-nav a span{position:relative;z-index:1}
+.header-nav a:hover{color:var(--white)}
+.header-nav a:hover::after{transform:scaleX(1)}
+.header-nav a.active{color:transparent}
+.header-nav a.active::after{transform:scaleX(1)}
+.header-nav a.active span{background-image:linear-gradient(to right,var(--green1),var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent;z-index:1}
+.header-right{display:flex;align-items:center;gap:16px}
+.btn-hire{display:inline-flex;align-items:center;gap:15px;padding:12px 24px;font-size:20px;font-weight:600;text-transform:none;letter-spacing:-.025em;color:var(--bg);background-image:linear-gradient(to right,var(--green1),var(--green2));transition:transform .3s var(--ease);cursor:none}
+.btn-hire:hover{transform:translateY(-2px)}
+.btn-hire svg{transition:transform .3s var(--ease)}
+.btn-hire:hover svg{transform:translateX(-5px)}
+.location{display:flex;align-items:center;gap:8px;font-size:12px}
+.location svg{width:6px;height:9px}
+
+/* Menu Toggle */
+.menu-toggle{position:absolute;right:20px;top:20px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:none;z-index:200}
+.menu-toggle span{position:relative;display:block;width:20px;height:1px;background:var(--white);transition:transform .3s .7s var(--ease)}
+.menu-toggle span::before,.menu-toggle span::after{content:'';position:absolute;left:0;width:20px;height:1px;background:var(--white);transition:transform .2s .7s var(--ease)}
+.menu-toggle span::before{top:-8px}
+.menu-toggle span::after{top:8px}
+.menu-toggle.open span{transform:rotate(45deg);transition:transform .3s .3s var(--ease)}
+.menu-toggle.open span::before{transform:rotate(90deg) translateX(8px);transition:transform .2s .3s var(--ease)}
+.menu-toggle.open span::after{transform:rotate(90deg) translateX(-8px);opacity:0;transition:transform .2s .3s var(--ease),opacity 0s .5s var(--ease)}
+
+/* Mobile Menu Overlay */
+.mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu a{font-size:clamp(28px,5vw,48px);font-weight:700;color:var(--white-60);transition:color .3s}
+.mobile-menu a:hover{color:var(--white)}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;overflow:hidden}
+.hero-upper{position:absolute;top:0;left:0;width:100%;height:75vh;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:1}
+.hero-lower{position:absolute;top:calc(75vh - 10px);left:0;width:100%;display:flex;flex-direction:column;z-index:2}
+.hero-portrait{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(300px,50vw);z-index:0;opacity:0;animation:fadeIn 2.5s .2s ease-in forwards;pointer-events:none}
+.hero-portrait-inner{width:100%;aspect-ratio:3/4;background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.02) 100%);border-radius:4px;overflow:hidden;position:relative}
+.hero-portrait-inner::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,var(--bg) 100%)}
+.portrait-placeholder{width:100%;height:100%;background:linear-gradient(135deg,#2a2a2a 0%,#1a1a1a 50%,#252525 100%);display:flex;align-items:center;justify-content:center;font-size:120px;color:rgba(255,255,255,.05);font-weight:800;letter-spacing:-.05em}
+
+/* Sliding Text */
+.sliding-text-container{position:relative;width:100%;overflow:hidden;z-index:5;opacity:0;animation:fadeIn 2s ease-out forwards;animation-delay:.3s;display:flex;align-items:center;justify-content:center}
+.sliding-text{display:flex;width:max-content;animation:slideText 15s linear infinite}
+.sliding-text div{white-space:nowrap;font-size:clamp(64px,14vw,160px);font-weight:800;letter-spacing:-.04em;color:var(--white);padding-right:20px}
+@keyframes slideText{0%{transform:translateX(0)}100%{transform:translateX(-33.333%)}}
+
+/* Separator Lines */
+.separator{width:100%;height:1px;background:var(--white-20);transform:translateX(-100%);animation:slideInX 1.5s var(--ease) forwards;flex-shrink:0}
+.separator.d1{animation-delay:1s}
+.separator.d2{animation-delay:1.5s}
+
+/* Hero Info - separators 10px from content */
+.hero-info{position:relative;width:100%;max-width:1400px;margin:0 auto;padding:10px 30px}
+.hero-info-row{display:flex;align-items:center;justify-content:center;gap:16px}
+.hero-info h1{font-size:clamp(11px,1vw,14px);font-weight:400;color:var(--white-60);text-transform:uppercase;letter-spacing:.04em}
+.hero-xp{font-size:clamp(11px,1vw,14px);color:var(--white);letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.hero-xp span{color:var(--white-30)}
+.btn-hire-hero{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;font-size:clamp(11px,1vw,14px);font-weight:600;text-transform:none;letter-spacing:-.025em;color:var(--bg);background-image:linear-gradient(to right,var(--green1),var(--green2));transition:transform .3s var(--ease);cursor:none}
+.btn-hire-hero:hover{transform:translateY(-2px)}
+.btn-hire-hero svg{transition:transform .3s var(--ease)}
+.btn-hire-hero:hover svg{transform:translateX(-5px)}
+.availability{display:flex;align-items:center;gap:10px;font-size:clamp(11px,1vw,14px);color:var(--white-50)}
+.availability-dot{position:relative;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--green1),var(--green2))}
+.availability-dot::before,.availability-dot::after{content:'';position:absolute;top:50%;left:50%;border-radius:50%;border:1px solid var(--green1);opacity:.2;animation:pulseRing 10s linear infinite;transform-origin:center;transform:translate(-50%,-50%) scale(0)}
+.availability-dot::after{animation-delay:5s}
+@keyframes pulseRing{0%{transform:translate(-50%,-50%) scale(0);opacity:.3}100%{transform:translate(-50%,-50%) scale(3);opacity:0}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{0%{opacity:0;transform:translateY(-20px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+
+/* Separator Lines */
+.separator{width:100%;height:1px;background:var(--white-20);transform:translateX(-100%);animation:slideInX 1.5s var(--ease) forwards}
+.separator.d1{animation-delay:1s}
+.separator.d2{animation-delay:1.5s}
+.separator.scroll-reveal{animation:none;transform:translateX(-100%)}
+.separator.scroll-reveal.revealed{animation:slideInX 1.5s var(--ease) forwards}
+@keyframes slideInX{0%{transform:translateX(-100%)}100%{transform:translateX(0)}}
+
+/* Subtitle Section */
+.subtitle-section{position:relative;padding:80px 30px 100px;overflow:hidden}
+.subtitle-grid{max-width:1400px;margin:0 auto;text-align:center}
+.subtitle-text{font-size:clamp(36px,5.5vw,80px);font-weight:700;line-height:1.05;letter-spacing:-.03em;text-align:center}
+.subtitle-text .line{display:block;overflow:hidden}
+.subtitle-text .word{display:inline-block;opacity:0;transform:translateY(101%);transition:opacity 1.5s var(--ease),transform 1.5s var(--ease)}
+.subtitle-text .word.revealed{opacity:1;transform:translateY(0)}
+.subtitle-text .gradient{background:linear-gradient(to right,var(--green1),var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle-text .arrow-svg{display:inline-block;width:clamp(20px,2.5vw,40px);height:clamp(20px,2.5vw,40px);vertical-align:middle;margin:0 .3em}
+.subtitle-text .arrow-svg svg{width:100%;height:100%}
+.subtitle-line{width:0;height:1px;background:var(--dark-gray);margin:30px auto 0;transition:width .3s linear}
+.subtitle-line.animated{width:30vw}
+.about-btn-wrap{margin-top:40px;position:relative}
+.about-btn-line{position:absolute;top:0;left:0;width:1px;height:0;background:var(--dark-gray);transition:height .3s linear}
+.about-btn-line.animated{height:18vw}
+.btn-outline{display:inline-flex;align-items:center;gap:15px;padding:14px 30px;font-size:14px;font-weight:500;color:var(--white);border:1px solid transparent;border-image:linear-gradient(to right,var(--green1),var(--green2)) 1;position:relative;overflow:hidden;cursor:none;transition:color .3s var(--ease)}
+.btn-outline::before{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,var(--green1),var(--green2));opacity:0;transition:opacity .3s var(--ease)}
+.btn-outline:hover{color:var(--bg)}
+.btn-outline:hover::before{opacity:1}
+.btn-outline span,.btn-outline svg{position:relative;z-index:1}
+.btn-outline svg{transition:transform .3s var(--ease)}
+.btn-outline:hover svg{transform:translateX(-5px)}
+
+/* Work Section */
+.work-section{position:relative;padding:80px 0 100px;overflow:hidden}
+.work-banner{width:100%;aspect-ratio:21/9;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);clip-path:inset(100px);animation:clipPath 1s var(--ease) .5s forwards;margin:0 30px}
+@keyframes clipPath{0%{clip-path:inset(100px)}100%{clip-path:inset(0)}}
+.work-title{text-align:center;font-size:clamp(48px,7vw,96px);font-weight:800;text-transform:uppercase;margin-top:-50px;margin-bottom:50px;letter-spacing:-.02em}
+.work-title .word{display:inline-block;opacity:0;transform:translateY(101%);transition:opacity 1.5s var(--ease),transform 1.5s var(--ease)}
+.work-title .word.revealed{opacity:1;transform:translateY(0)}
+.work-cards{max-width:1400px;margin:0 auto;padding:0 30px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.work-card{display:block;padding:0;cursor:none;position:relative}
+.work-card:hover .card-sep{background-position:left center}
+.work-card:hover .card-border{border-color:var(--white)}
+.work-card:hover .card-border::after{border-color:var(--white)}
+.card-img{position:relative;overflow:hidden;border-radius:8px}
+.card-img-inner{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#2a2a2a,#1a1a1a);transition:transform .5s var(--ease)}
+.work-card:hover .card-img-inner{transform:scale(1.02)}
+.card-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:rgba(255,255,255,.15);letter-spacing:.1em}
+.card-img-placeholder.panda{background:linear-gradient(135deg,#ff6b6b 0%,#ee5a24 50%,#ff6b6b 100%)}
+.card-img-placeholder.royaume{background:linear-gradient(135deg,#6c5ce7 0%,#a29bfe 50%,#6c5ce7 100%)}
+.card-img-placeholder.afdas{background:linear-gradient(135deg,#00b894 0%,#00cec9 50%,#00b894 100%)}
+.card-img-placeholder.ateliers{background:linear-gradient(135deg,#fdcb6e 0%,#e17055 50%,#fdcb6e 100%)}
+.card-img-placeholder.the-wreck{background:linear-gradient(135deg,#2d3436 0%,#636e72 50%,#2d3436 100%)}
+.card-img-placeholder.ctzar{background:linear-gradient(135deg,#e84393 0%,#fd79a8 50%,#e84393 100%)}
+.card-border{position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid var(--dark-gray);border-radius:12%;transition:border-color .3s var(--ease);pointer-events:none}
+.card-border::after{content:'';position:absolute;top:-15px;left:-15px;width:calc(100% + 30px);height:calc(100% + 30px);border:1px solid var(--dark-gray);border-radius:12%;transition:border-color .3s var(--ease)}
+.card-title{font-size:clamp(18px,2vw,24px);font-weight:500;padding:20px 0 10px;line-height:1.2}
+.card-title .num{display:inline-flex;margin-left:8px;letter-spacing:.15em;color:var(--white-20);font-size:.8em}
+.card-sep{width:100%;height:1px;background-image:linear-gradient(to right,var(--green1) 0%,var(--green2) 50%,var(--dark-gray) 50%);background-size:202% 1px;background-position:right center;transition:background-position .3s var(--ease)}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:15px;flex-wrap:wrap;gap:10px}
+.card-tags{display:flex;gap:10px;flex-wrap:wrap}
+.tag{font-size:12px;color:var(--white-40);text-transform:uppercase;letter-spacing:.05em}
+.tag.accent{background:rgba(0,0,0,.6);padding:4px 10px;border-radius:4px;color:var(--white-60)}
+.card-year{font-size:13px;color:var(--white-60)}
+.work-more{text-align:center;margin-top:40px}
+
+/* Testimonials */
+.testimonials-section{padding:60px 30px 80px;overflow:hidden}
+.testimonials-section .subtitle-text{text-align:right}
+.swiper-container{position:relative;overflow:hidden;margin-top:40px}
+.swiper-track{display:flex;transition:transform .6s var(--ease)}
+.swiper-slide{min-width:100%;padding:0 10%}
+.testimonial{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+.testimonial-img{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#2a2a2a,#1a1a1a);border-radius:2px}
+.testimonial-img-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px;color:rgba(255,255,255,.05)}
+.testimonial-content h3{font-size:clamp(18px,2vw,24px);font-weight:600;margin-bottom:4px}
+.testimonial-content .role{font-size:13px;color:var(--white-60);text-transform:uppercase;letter-spacing:.05em}
+.testimonial-content .loc{font-size:13px;color:var(--white-60);display:flex;align-items:center;gap:6px;margin-top:4px}
+.testimonial-content .loc svg{width:6px;height:9px}
+.testimonial-content p{margin-top:20px;font-size:clamp(14px,1.2vw,16px);line-height:1.8;color:var(--white-40)}
+.swiper-nav{display:flex;justify-content:space-between;align-items:center;margin-top:40px;padding:0 10%}
+.swiper-btn{width:64px;height:54px;background:none;border:none;cursor:none;transition:transform .3s var(--ease)}
+.swiper-btn:hover{transform:scale(1.1)}
+.swiper-btn svg{width:100%;height:100%}
+.swiper-btn.prev{transform:scaleX(-1)}
+.swiper-btn.prev:hover{transform:scaleX(-1) scale(1.1)}
+.swiper-dots{display:flex;gap:10px}
+.swiper-dot{width:10px;height:10px;border:1px solid var(--gray);background:none;cursor:none;transition:all .3s var(--ease)}
+.swiper-dot.active{border:none;background-image:linear-gradient(to right,var(--green1),var(--green2))}
+
+/* Clients Section */
+.clients-section{padding:60px 30px 80px}
+.clients-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.clients-col h2{font-size:clamp(28px,4vw,48px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:40px}
+.clients-col h2 .word{display:inline-block;opacity:0;transform:translateY(101%);transition:opacity 1.5s var(--ease),transform 1.5s var(--ease)}
+.clients-col h2 .word.revealed{opacity:1;transform:translateY(0)}
+.clients-col h2 .gradient{background:linear-gradient(to right,var(--green1),var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.clients-list .section-label{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--white-40);margin-bottom:20px}
+.clients-item{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-top:1px solid var(--white-20);opacity:0;transform:translateY(101%);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease)}
+.clients-item.revealed{opacity:1;transform:translateY(0)}
+.clients-item .name{font-size:clamp(14px,1.5vw,18px);color:var(--white)}
+.clients-item .info{font-size:12px;color:var(--white-60);text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;gap:6px}
+.clients-item .info svg{width:6px;height:9px}
+
+/* Footer */
+.footer{padding:60px 30px 40px;border-top:1px solid var(--white-20)}
+.footer-grid{max-width:1400px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:40px}
+.footer-text{font-size:clamp(16px,2vw,22px);font-weight:500;line-height:1.6;color:var(--white-40)}
+.footer-text .gradient{background:linear-gradient(to right,var(--green1),var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.footer-avail{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--white-50)}
+.footer-btns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px}
+.btn-footer{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 24px;font-size:14px;font-weight:500;color:var(--white);border:1px solid transparent;border-image:linear-gradient(to right,var(--green1),var(--green2)) 1;position:relative;overflow:hidden;cursor:none;transition:color .3s var(--ease);text-align:center}
+.btn-footer::before{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,var(--green1),var(--green2));opacity:0;transition:opacity .3s var(--ease)}
+.btn-footer:hover{color:var(--bg)}
+.btn-footer:hover::before{opacity:1}
+.btn-footer span,.btn-footer svg{position:relative;z-index:1}
+.btn-footer svg{transition:transform .3s var(--ease)}
+.btn-footer:hover svg{transform:translateX(-5px)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--white-60);text-transform:uppercase;letter-spacing:.1em}
+.footer-bottom a{transition:color .3s}
+.footer-bottom a:hover{color:var(--white)}
+
+/* Sub-page */
+.subpage{display:none}
+.subpage.active{display:block}
+.subpage-header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;background:rgba(25,25,25,.9);backdrop-filter:blur(10px)}
+.subpage-header .back-btn{display:flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--white-60);transition:color .3s;cursor:none}
+.subpage-header .back-btn:hover{color:var(--white)}
+.subpage-hero{padding:120px 30px 40px;max-width:1400px;margin:0 auto}
+.subpage-title{font-size:clamp(32px,5vw,64px);font-weight:700;margin-bottom:8px;letter-spacing:-.02em}
+.subpage-title .gradient{background:linear-gradient(to right,var(--green1),var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subpage-type{font-size:16px;color:var(--white-60);text-transform:uppercase;letter-spacing:.05em;margin-bottom:24px}
+.subpage-desc{font-size:clamp(14px,1.2vw,16px);line-height:1.8;color:var(--white-50);max-width:800px;margin-bottom:40px}
+.subpage-info{display:flex;gap:40px;margin-bottom:40px;flex-wrap:wrap}
+.subpage-info-item{font-size:13px;color:var(--white-60);text-transform:uppercase;letter-spacing:.05em}
+.subpage-info-item strong{display:block;color:var(--white-40);font-size:11px;margin-bottom:4px}
+.subpage-role{font-size:14px;color:var(--white-50);margin-bottom:40px}
+.subpage-role strong{color:var(--white-60)}
+.subpage-section{max-width:1000px;margin:0 auto;padding:40px 30px}
+.subpage-section h2{font-size:clamp(24px,3vw,36px);font-weight:700;margin-bottom:30px;letter-spacing:-.02em}
+.subpage-section h3{font-size:clamp(18px,2vw,24px);font-weight:600;margin:30px 0 16px;color:var(--white-60)}
+.subpage-section p{font-size:clamp(14px,1.1vw,16px);line-height:1.8;color:var(--white-40);margin-bottom:16px}
+.subpage-goals{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:40px}
+.subpage-goal-item{padding:20px;border-left:1px solid var(--white-20)}
+.subpage-goal-item .num{font-size:36px;font-weight:800;color:var(--white-20);margin-bottom:8px}
+.subpage-goal-item .label{font-size:11px;color:var(--white-60);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.subpage-goal-item p{font-size:14px;color:var(--white-40);line-height:1.6}
+.subpage-images{padding:0 30px 60px;max-width:1400px;margin:0 auto}
+.subpage-img{width:100%;margin-bottom:30px;background:linear-gradient(135deg,#1a1a1a,#2a2a2a);display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(255,255,255,.1);min-height:300px;border-radius:2px;overflow:hidden}
+.subpage-img-row{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:30px}
+.subpage-img-row .subpage-img{margin-bottom:0}
+.subpage-nav{display:flex;justify-content:space-between;align-items:center;padding:40px 30px;max-width:1400px;margin:0 auto;border-top:1px solid var(--white-20)}
+.subpage-nav-btn{display:flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--white-60);transition:color .3s;cursor:none}
+.subpage-nav-btn:hover{color:var(--white)}
+.more-projects{max-width:1400px;margin:0 auto;padding:40px 30px}
+.more-projects h3{font-size:18px;font-weight:600;margin-bottom:24px;color:var(--white-60)}
+.more-projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:30px}
+.more-project-card{display:block;padding:0;cursor:none;transition:transform .3s var(--ease)}
+.more-project-card:hover{transform:translateY(-4px)}
+.more-project-card .card-img-inner{aspect-ratio:4/3}
+.more-project-card h4{font-size:16px;font-weight:600;margin-top:12px;color:var(--white)}
+.more-project-card .card-meta{display:flex;gap:10px;margin-top:8px}
+.more-project-card .card-meta span{font-size:12px;color:var(--white-40)}
+
+/* Scroll Reveal */
+[data-reveal]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+[data-reveal].revealed{opacity:1;transform:translateY(0)}
+
+/* Light Circle Effect */
+.light-circle{position:absolute;width:80vw;height:80vw;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,1) 0%,rgba(255,255,255,0) 100%);opacity:.06;filter:blur(80px);pointer-events:none;z-index:0}
+
+/* Responsive */
+@media(max-width:768px){
+  .header-nav,.header-center{display:none}
+  .header-right{display:none}
+  .menu-toggle{display:flex}
+  .hero-info{flex-direction:column;gap:20px;text-align:center}
+  .hero-portrait{width:80vw}
+  .testimonial{grid-template-columns:1fr}
+  .clients-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .footer-btns{grid-template-columns:1fr}
+  .swiper-slide{padding:0}
+  .swiper-nav{padding:0}
+}
+@media(min-width:769px){
+  .menu-toggle{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Ambient Background -->
+<div class="ambient">
+  <div class="ambient-orb"></div>
+  <div class="ambient-orb"></div>
+  <div class="ambient-orb"></div>
+</div>
+
+<!-- ==================== HOMEPAGE ==================== -->
+<div id="homepage">
+
+<!-- Header -->
+<header class="header" id="mainHeader">
+  <div class="header-left">
+    <a href="/" class="logo">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="white" stroke-width="1.5"/><path d="M8 12l3 3 5-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      程乾
+    </a>
+  </div>
+  <nav class="header-nav header-center">
+    <a href="#work"><span>作品</span></a>
+    <a href="#clients"><span>经历</span></a>
+    <a href="#about"><span>关于</span></a>
+    <a href="#contact" class="contact-link"><span>联系</span></a>
+  </nav>
+  <div class="header-right">
+    <div class="location">
+      <svg width="6" height="9" viewBox="0 0 6 9" fill="none"><path fill-rule="evenodd" d="M2.75 8.703S5.5 6.566 5.5 3.047C5.5 1.528 4.269.297 2.75.297S0 1.528 0 3.047C0 6.566 2.75 8.703 2.75 8.703zM2.75 4.797c.967 0 1.75-.784 1.75-1.75S3.717 1.297 2.75 1.297 1 2.08 1 3.047s.783 1.75 1.75 1.75z" fill="url(#loc-grad)"/></svg>
+      河北张家口
+    </div>
+    <a href="mailto:chengqian@example.com" class="btn-hire">
+      <span>联系我</span>
+      <svg width="23" height="19" viewBox="0 0 23 19" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.095.179L21.166 8.25l1 1-1 1-8.071 8.071-1.478-1.478 6.593-6.593H.688V8.25h17.52L11.617 1.657 13.095.179z" fill="black"/></svg>
+    </a>
+  </div>
+  </div>
+</header>
+    <div class="location">
+      <svg viewBox="0 0 6 9" fill="none"><path fill-rule="evenodd" d="M2.75 8.703S5.5 6.566 5.5 3.047C5.5 1.528 4.269.297 2.75.297S0 1.528 0 3.047C0 6.566 2.75 8.703 2.75 8.703zM2.75 4.797c.967 0 1.75-.784 1.75-1.75S3.717 1.297 2.75 1.297 1 2.08 1 3.047s.783 1.75 1.75 1.75z" fill="url(#loc-grad)"/></svg>
+      河北张家口
+    </div>
+  </div>
+  <div class="menu-toggle" id="menuToggle"><span></span></div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work" class="mobile-link">Work</a>
+  <a href="#clients" class="mobile-link">Clients</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="heroSection">
+  <div class="hero-upper">
+    <div class="hero-portrait">
+      <div class="hero-portrait-inner">
+        <div class="portrait-placeholder">CQ</div>
+      </div>
+    </div>
+    <div class="sliding-text-container">
+      <div class="sliding-text">
+        <div>程&nbsp;&nbsp;乾&nbsp;</div>
+        <div>程&nbsp;&nbsp;乾&nbsp;</div>
+        <div>程&nbsp;&nbsp;乾&nbsp;</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-lower">
+    <div class="separator d1"></div>
+    <div class="hero-info">
+      <div class="hero-info-row">
+        <h1>Product Designer</h1>
+        <div class="hero-xp">3 <span>+</span> Years XP</div>
+        <a href="mailto:chengqian@example.com" class="btn-hire-hero">
+          <span>Contact me</span>
+          <svg width="23" height="19" viewBox="0 0 23 19" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.095.179L21.166 8.25l1 1-1 1-8.071 8.071-1.478-1.478 6.593-6.593H.688V8.25h17.52L11.617 1.657 13.095.179z" fill="black"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="separator d2"></div>
+  </div>
+  <div class="light-circle" style="bottom:0;left:0;transform:translate(-33%,75%)"></div>
+</section>
+
+<!-- Subtitle Section -->
+<section class="subtitle-section" id="about">
+  <div class="subtitle-grid">
+    <h2 class="subtitle-text" id="subtitleText">
+      <span class="line"><span class="word" data-d="0">产品设计</span></span>
+      <span class="line"><span class="word" data-d="1">品牌视觉</span></span>
+      <span class="line"><span class="word" data-d="2">
+        <span class="arrow-svg"><svg viewBox="0 0 46 47" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M45.871 9.064v32.918l-.001 4.079 0 .001-36.997 0v-6.03h26.889L0.032 4.3L4.111.221l35.731 35.732V9.064h6.029z" fill="#6B6B6B"/></svg></span>
+      </span>
+      <span class="line" style="justify-content:flex-end;display:flex;gap:3vw"><span class="word gradient" data-d="4">UI/UX</span></span>
+      <span class="line" style="justify-content:flex-end;display:flex;gap:3vw"><span class="word gradient" data-d="5">设计</span></span>
+    </h2>
+    <div class="about-btn-wrap">
+      <div class="about-btn-line" id="aboutBtnLine"></div>
+      <a href="#" class="btn-outline" style="margin-top:40px">
+        <span>关于我</span>
+        <svg width="23" height="19" viewBox="0 0 23 19" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.095.179L21.166 8.25l1 1-1 1-8.071 8.071-1.478-1.478 6.593-6.593H.688V8.25h17.52L11.617 1.657 13.095.179z" fill="black"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="separator scroll-reveal" id="sep1" style="margin-top:60px"></div>
+</section>
+
+<!-- Work Section -->
+<section class="work-section" id="work">
+  <div class="light-circle" style="top:40%;right:0;transform:translate(50%,-50%)"></div>
+  <div class="work-banner" data-reveal></div>
+  <h2 class="work-title" id="workTitle">
+    <span class="word" data-d="0">作品</span>
+  </h2>
+  <div class="work-cards">
+    <!-- Card 1 -->
+    <a href="#" class="work-card" data-reveal data-page="panda">
+      <div class="card-img">
+        <div class="card-img-inner">
+          <div class="card-img-placeholder panda">公益广告设计</div>
+        </div>
+        <div class="card-border"></div>
+      </div>
+      <h3 class="card-title">江安县创建全国文明城市 <span class="num">01</span></h3>
+      <div class="card-sep"></div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag">平面设计</span>
+          <span class="tag">公益广告</span>
+          <span class="tag accent">视觉传达</span>
+        </div>
+        <span class="card-year">2023</span>
+      </div>
+    </a>
+    <!-- Card 2 -->
+    <a href="#" class="work-card" data-reveal data-page="royaume">
+      <div class="card-img">
+        <div class="card-img-inner">
+          <div class="card-img-placeholder royaume">青空乐享大厅</div>
+        </div>
+        <div class="card-border"></div>
+      </div>
+      <h3 class="card-title">青空乐享大厅 <span class="num">02</span></h3>
+      <div class="card-sep"></div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag">UI/UX</span>
+          <span class="tag">交互设计</span>
+          <span class="tag accent">空间设计</span>
+        </div>
+        <span class="card-year">2024</span>
+      </div>
+    </a>
+    <!-- Card 3 -->
+    <a href="#" class="work-card" data-reveal data-page="afdas">
+      <div class="card-img">
+        <div class="card-img-inner">
+          <div class="card-img-placeholder afdas">咖啡机设计</div>
+        </div>
+        <div class="card-border"></div>
+      </div>
+      <h3 class="card-title">咖啡机设计 <span class="num">03</span></h3>
+      <div class="card-sep"></div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag">工业设计</span>
+          <span class="tag">3D建模</span>
+          <span class="tag accent">渲染</span>
+        </div>
+        <span class="card-year">2024</span>
+      </div>
+    </a>
+    <!-- Card 4 -->
+    <a href="#" class="work-card" data-reveal data-page="ateliers">
+      <div class="card-img">
+        <div class="card-img-inner">
+          <div class="card-img-placeholder ateliers">智能垃圾箱设计</div>
+        </div>
+        <div class="card-border"></div>
+      </div>
+      <h3 class="card-title">社区智能垃圾箱 <span class="num">04</span></h3>
+      <div class="card-sep"></div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag">工业设计</span>
+          <span class="tag">深度学习</span>
+          <span class="tag">UI</span>
+          <span class="tag accent">Website</span>
+        </div>
+        <span class="card-year">2022</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="separator scroll-reveal" id="sep2"></div>
+
+<!-- Skills Section -->
+<section class="testimonials-section" id="testimonials">
+  <h2 class="subtitle-text" id="testimonialTitle" style="text-align:right">
+    <span class="line"><span class="word gradient" data-d="0">专业技能</span></span>
+    <span class="line" style="justify-content:flex-end;display:flex;gap:3vw">
+      <span class="arrow-svg"><svg viewBox="0 0 46 47" fill="none" style="transform:scaleX(-1)"><path fill-rule="evenodd" clip-rule="evenodd" d="M45.871 9.064v32.918l-.001 4.079 0 .001-36.997 0v-6.03h26.889L0.032 4.3L4.111.221l35.731 35.732V9.064h6.029z" fill="#6B6B6B"/></svg></span>
+    </span>
+  </h2>
+  <div class="skills-grid" style="max-width:1400px;margin:40px auto 0;padding:0 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px">
+    <div class="skill-item" style="padding:30px;border:1px solid var(--white-20);border-radius:12px;transition:border-color .3s" onmouseenter="this.style.borderColor='#fff'" onmouseleave="this.style.borderColor='rgba(255,255,255,0.2)'">
+      <div style="font-size:36px;font-weight:800;color:var(--green1);margin-bottom:8px">AI</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:4px">Illustrator</div>
+      <div style="font-size:13px;color:var(--white-40)">品牌设计 / 平面视觉</div>
+    </div>
+    <div class="skill-item" style="padding:30px;border:1px solid var(--white-20);border-radius:12px;transition:border-color .3s" onmouseenter="this.style.borderColor='#fff'" onmouseleave="this.style.borderColor='rgba(255,255,255,0.2)'">
+      <div style="font-size:36px;font-weight:800;color:var(--green2);margin-bottom:8px">PS</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:4px">Photoshop</div>
+      <div style="font-size:13px;color:var(--white-40)">图像编辑 / 视觉设计</div>
+    </div>
+    <div class="skill-item" style="padding:30px;border:1px solid var(--white-20);border-radius:12px;transition:border-color .3s" onmouseenter="this.style.borderColor='#fff'" onmouseleave="this.style.borderColor='rgba(255,255,255,0.2)'">
+      <div style="font-size:36px;font-weight:800;color:#a29bfe;margin-bottom:8px">Rh</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:4px">Rhino</div>
+      <div style="font-size:13px;color:var(--white-40)">3D建模 / 工业设计</div>
+    </div>
+    <div class="skill-item" style="padding:30px;border:1px solid var(--white-20);border-radius:12px;transition:border-color .3s" onmouseenter="this.style.borderColor='#fff'" onmouseleave="this.style.borderColor='rgba(255,255,255,0.2)'">
+      <div style="font-size:36px;font-weight:800;color:#fd79a8;margin-bottom:8px">Ks</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:4px">Keyshot</div>
+      <div style="font-size:13px;color:var(--white-40)">产品渲染 / 可视化</div>
+    </div>
+  </div>
+  <div class="skills-grid" style="max-width:1400px;margin:30px auto 0;padding:0 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px">
+    <div class="skill-item" style="padding:30px;border:1px solid var(--white-20);border-radius:12px;transition:border-color .3s" onmouseenter="this.style.borderColor='#fff'" onmouseleave="this.style.borderColor='rgba(255,255,255,0.2)'">
+      <div style="font-size:36px;font-weight:800;color:#fdcb6e;margin-bottom:8px">Fg</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:4px">Figma</div>
+      <div style="font-size:13px;color:var(--white-40)">UI/UX 界面设计</div>
+    </div>
+    <div class="skill-item" style="padding:30px;border:1px solid var(--white-20);border-radius:12px;transition:border-color .3s" onmouseenter="this.style.borderColor='#fff'" onmouseleave="this.style.borderColor='rgba(255,255,255,0.2)'">
+      <div style="font-size:36px;font-weight:800;color:#00cec9;margin-bottom:8px">Ax</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:4px">Axure</div>
+      <div style="font-size:13px;color:var(--white-40)">原型设计 / 交互</div>
+    </div>
+    <div class="skill-item" style="padding:30px;border:1px solid var(--white-20);border-radius:12px;transition:border-color .3s" onmouseenter="this.style.borderColor='#fff'" onmouseleave="this.style.borderColor='rgba(255,255,255,0.2)'">
+      <div style="font-size:36px;font-weight:800;color:#e17055;margin-bottom:8px">Id</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:4px">InDesign</div>
+      <div style="font-size:13px;color:var(--white-40)">排版设计 / 画册</div>
+    </div>
+    <div class="skill-item" style="padding:30px;border:1px solid var(--white-20);border-radius:12px;transition:border-color .3s" onmouseenter="this.style.borderColor='#fff'" onmouseleave="this.style.borderColor='rgba(255,255,255,0.2)'">
+      <div style="font-size:36px;font-weight:800;color:#55efc4;margin-bottom:8px">Ae</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:4px">After Effects</div>
+      <div style="font-size:13px;color:var(--white-40)">动效设计 / 视频</div>
+    </div>
+  </div>
+</section>
+
+<div class="separator scroll-reveal" id="sep3"></div>
+
+<!-- Experience Section -->
+<section class="clients-section" id="clients">
+  <div class="clients-grid">
+    <div class="clients-col">
+      <h2 id="clientsTitle">
+        <span class="line"><span class="word gradient" data-d="0">教育</span> <span class="word" data-d="1">背景</span></span>
+      </h2>
+      <div class="clients-list">
+        <div class="section-label">学历</div>
+        <div class="clients-item" data-d="1"><span class="name">产品设计专业</span><span class="info">本科</span></div>
+      </div>
+    </div>
+    <div class="clients-col">
+      <h2 id="clientsTitle">
+        <span class="line"><span class="word gradient" data-d="0">项目</span> <span class="word" data-d="1">经历</span></span>
+      </h2>
+      <div class="clients-list">
+        <div class="section-label">代表项目</div>
+        <div class="clients-item" data-d="1"><span class="name">江安县创建全国文明城市</span><span class="info">公益广告设计</span></div>
+        <div class="clients-item" data-d="2"><span class="name">青空乐享大厅</span><span class="info">UI/UX 设计</span></div>
+        <div class="clients-item" data-d="3"><span class="name">咖啡机设计</span><span class="info">工业设计</span></div>
+        <div class="clients-item" data-d="4"><span class="name">社区智能垃圾箱</span><span class="info">毕业设计 / 深度学习</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separator scroll-reveal" id="sep4"></div>
+
+<!-- Footer -->
+<footer class="footer" id="contact">
+  <div class="footer-grid">
+    <div class="footer-top">
+      <p class="footer-text">如有任何 <span class="gradient">项目合作</span> 或了解更多关于我的信息，欢迎随时联系。</p>
+      <div class="footer-avail">
+        <div class="availability-dot"></div>
+        开放合作中
+      </div>
+    </div>
+    <div class="footer-btns">
+      <a href="mailto:chengqian@example.com" class="btn-footer">
+        <span>发送邮件</span>
+        <svg width="23" height="19" viewBox="0 0 23 19" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.095.179L21.166 8.25l1 1-1 1-8.071 8.071-1.478-1.478 6.593-6.593H.688V8.25h17.52L11.617 1.657 13.095.179z" fill="black"/></svg>
+      </a>
+      <a href="#" class="btn-footer">
+        <span>查看作品集</span>
+        <svg width="23" height="19" viewBox="0 0 23 19" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.095.179L21.166 8.25l1 1-1 1-8.071 8.071-1.478-1.478 6.593-6.593H.688V8.25h17.52L11.617 1.657 13.095.179z" fill="black"/></svg>
+      </a>
+    </div>
+    <div class="footer-bottom">
+      <a href="#" class="back-top">回到顶部</a>
+      <span>&copy; 2026 程乾. All rights reserved.</span>
+      <span>河北张家口</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /homepage -->
+
+<!-- ==================== SUB-PAGE: 公益广告设计 ==================== -->
+<div class="subpage" id="subpage-panda">
+  <div style="position:fixed;top:20px;left:30px;z-index:200">
+    <a href="#" class="back-btn" onclick="goHome()" style="display:flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--white-60);transition:color .3s;cursor:none;text-decoration:none">
+      <svg width="23" height="19" viewBox="0 0 23 19" fill="none" style="transform:scaleX(-1)"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.095.179L21.166 8.25l1 1-1 1-8.071 8.071-1.478-1.478 6.593-6.593H.688V8.25h17.52L11.617 1.657 13.095.179z" fill="white"/></svg>
+      返回
+    </a>
+  </div>
+  <div class="subpage-hero">
+    <h1 class="subpage-title"><span class="gradient">公益广告设计</span></h1>
+    <div class="subpage-type">江安县创建全国文明城市</div>
+    <p class="subpage-desc">为江安县创建全国文明城市系列公益广告设计，通过视觉传达方式传递文明理念，涵盖海报、宣传册等多种媒介形式，助力城市文明建设。</p>
+    <div class="subpage-info">
+      <div class="subpage-info-item"><strong>类型</strong>公益广告</div>
+      <div class="subpage-info-item"><strong>年份</strong>2023</div>
+      <div class="subpage-info-item"><strong>地点</strong>四川&middot;江安</div>
+    </div>
+    <div class="subpage-role"><strong>职责：</strong>平面设计 / 视觉传达 / 创意构思</div>
+  </div>
+  <div class="subpage-section">
+    <h2>设计目标</h2>
+    <div class="subpage-goals">
+      <div class="subpage-goal-item"><div class="num">01</div><div class="label">视觉</div><p>通过鲜明的视觉语言传递文明城市核心理念</p></div>
+      <div class="subpage-goal-item"><div class="num">02</div><div class="label">传播</div><p>设计易于理解和记忆的宣传素材</p></div>
+      <div class="subpage-goal-item"><div class="num">03</div><div class="label">创意</div><p>结合地方文化特色，创新表现形式</p></div>
+      <div class="subpage-goal-item"><div class="num">04</div><div class="label">应用</div><p>适配多种展示场景和媒介需求</p></div>
+    </div>
+    <h2>设计思路</h2>
+    <h3>核心理念</h3>
+    <p>以"文明"为核心关键词，通过色彩、图形、文字的组合，营造出积极向上的视觉氛围。设计中融入了江安地方文化元素，使公益广告既有普遍性又有地方特色。</p>
+    <h3>解决方案</h3>
+    <p><strong>01</strong> &mdash; 系列化设计保持视觉统一性</p>
+    <p><strong>02</strong> &mdash; 明快色彩搭配增强视觉冲击力</p>
+    <p><strong>03</strong> &mdash; 简洁文字配合图形强化信息传达</p>
+  </div>
+  <div class="subpage-images">
+    <div class="subpage-img" style="aspect-ratio:16/9;background:linear-gradient(135deg,#e74c3c 0%,#f39c12 100%);color:rgba(255,255,255,.2);font-size:18px">公益海报 &mdash; 主视觉</div>
+    <div class="subpage-img-row">
+      <div class="subpage-img" style="background:linear-gradient(135deg,#3498db 0%,#2ecc71 100%);color:rgba(255,255,255,.2)">宣传册 &mdash; 内页设计</div>
+      <div class="subpage-img" style="background:linear-gradient(135deg,#9b59b6 0%,#e91e63 100%);color:rgba(255,255,255,.2)">展板 &mdash; 户外展示</div>
+    </div>
+    <div class="subpage-img" style="aspect-ratio:16/9;background:linear-gradient(135deg,#e67e22 0%,#e74c3c 100%);color:rgba(255,255,255,.2);font-size:18px">系列海报 &mdash; 多场景应用</div>
+  </div>
+  <div style="padding:60px 30px;max-width:1400px;margin:0 auto">
+    <a href="#" onclick="goHome();return false" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--white-60);text-decoration:none;transition:color .3s;cursor:none">&larr; 返回首页</a>
+  </div>
+</div>
+
+<!-- ==================== SUB-PAGE: 青空乐享大厅 ==================== -->
+<div class="subpage" id="subpage-royaume">
+  <div style="position:fixed;top:20px;left:30px;z-index:200">
+    <a href="#" class="back-btn" onclick="goHome()" style="display:flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--white-60);transition:color .3s;cursor:none;text-decoration:none">
+      <svg width="23" height="19" viewBox="0 0 23 19" fill="none" style="transform:scaleX(-1)"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.095.179L21.166 8.25l1 1-1 1-8.071 8.071-1.478-1.478 6.593-6.593H.688V8.25h17.52L11.617 1.657 13.095.179z" fill="white"/></svg>
+      返回
+    </a>
+  </div>
+  <div class="subpage-hero">
+    <h1 class="subpage-title"><span class="gradient">青空乐享大厅</span></h1>
+    <div class="subpage-type">UI/UX 设计 / 交互空间</div>
+    <p class="subpage-desc">青空乐享大厅是一个融合数字化体验与空间设计的综合项目。通过界面交互与空间布局的有机结合，为用户创造沉浸式的乐享体验环境。</p>
+    <div class="subpage-info">
+      <div class="subpage-info-item"><strong>类型</strong>UI/UX 设计</div>
+      <div class="subpage-info-item"><strong>年份</strong>2024</div>
+      <div class="subpage-info-item"><strong>职责</strong>界面设计 / 交互设计</div>
+    </div>
+    <div class="subpage-role"><strong>职责：</strong>UI/UX 设计 / 交互设计 / 空间视觉</div>
+  </div>
+  <div class="subpage-section">
+    <h2>设计目标</h2>
+    <div class="subpage-goals">
+      <div class="subpage-goal-item"><div class="num">01</div><div class="label">体验</div><p>打造流畅直观的用户交互体验</p></div>
+      <div class="subpage-goal-item"><div class="num">02</div><div class="label">视觉</div><p>建立统一且富有辨识度的视觉语言</p></div>
+      <div class="subpage-goal-item"><div class="num">03</div><div class="label">空间</div><p>将数字化界面与物理空间有机结合</p></div>
+      <div class="subpage-goal-item"><div class="num">04</div><div class="label">适配</div><p>确保多终端多场景的一致性体验</p></div>
+    </div>
+    <h2>设计理念</h2>
+    <h3>青空意象</h3>
+    <p>以"青空"为设计意象，营造开阔、明亮、愉悦的空间氛围。色彩上以蓝、白为主调，配合简洁的界面元素，让用户在互动中感受到轻松与愉悦。</p>
+    <h3>解决方案</h3>
+    <p><strong>01</strong> &mdash; 模块化界面组件提高开发效率</p>
+    <p><strong>02</strong> &mdash; 交互流程优化减少用户操作步骤</p>
+    <p><strong>03</strong> &mdash; 响应式设计适配不同屏幕尺寸</p>
+  </div>
+  <div class="subpage-images">
+    <div class="subpage-img" style="aspect-ratio:16/9;background:linear-gradient(135deg,#74b9ff 0%,#0984e3 100%);color:rgba(255,255,255,.2);font-size:18px">大厅 &mdash; 主界面设计</div>
+    <div class="subpage-img-row">
+      <div class="subpage-img" style="background:linear-gradient(135deg,#dfe6e9 0%,#b2bec3 100%);color:rgba(0,0,0,.15)">交互流程 &mdash; 用户路径</div>
+      <div class="subpage-img" style="background:linear-gradient(135deg,#a29bfe 0%,#6c5ce7 100%);color:rgba(255,255,255,.2)">空间布局 &mdash; 效果图</div>
+    </div>
+    <div class="subpage-img" style="aspect-ratio:16/9;background:linear-gradient(135deg,#55efc4 0%,#00b894 100%);color:rgba(255,255,255,.2);font-size:18px">移动端 &mdash; 适配展示</div>
+  </div>
+  <div style="padding:60px 30px;max-width:1400px;margin:0 auto">
+    <a href="#" onclick="goHome();return false" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--white-60);text-decoration:none;transition:color .3s;cursor:none">&larr; 返回首页</a>
+  </div>
+</div>
+
+<!-- ==================== SUB-PAGE: 咖啡机设计 ==================== -->
+<div class="subpage" id="subpage-afdas">
+  <div style="position:fixed;top:20px;left:30px;z-index:200">
+    <a href="#" class="back-btn" onclick="goHome()" style="display:flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--white-60);transition:color .3s;cursor:none;text-decoration:none">
+      <svg width="23" height="19" viewBox="0 0 23 19" fill="none" style="transform:scaleX(-1)"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.095.179L21.166 8.25l1 1-1 1-8.071 8.071-1.478-1.478 6.593-6.593H.688V8.25h17.52L11.617 1.657 13.095.179z" fill="white"/></svg>
+      返回
+    </a>
+  </div>
+  <div class="subpage-hero">
+    <h1 class="subpage-title"><span class="gradient">咖啡机设计</span></h1>
+    <div class="subpage-type">工业设计 / 产品渲染</div>
+    <p class="subpage-desc">一款家用咖啡机的工业设计项目。从概念构思到3D建模再到最终渲染，完整呈现产品的外观设计与人机交互细节。</p>
+    <div class="subpage-info">
+      <div class="subpage-info-item"><strong>类型</strong>工业设计</div>
+      <div class="subpage-info-item"><strong>年份</strong>2024</div>
+      <div class="subpage-info-item"><strong>工具</strong>Rhino + Keyshot</div>
+    </div>
+    <div class="subpage-role"><strong>职责：</strong>概念设计 / 3D建模 / 产品渲染</div>
+  </div>
+  <div class="subpage-section">
+    <h2>设计目标</h2>
+    <div class="subpage-goals">
+      <div class="subpage-goal-item"><div class="num">01</div><div class="label">功能</div><p>优化咖啡制作流程，提升操作便捷性</p></div>
+      <div class="subpage-goal-item"><div class="num">02</div><div class="label">美学</div><p>简约现代的外观设计融入家居环境</p></div>
+      <div class="subpage-goal-item"><div class="num">03</div><div class="label">人机</div><p>符合人体工学的操作界面设计</p></div>
+      <div class="subpage-goal-item"><div class="num">04</div><div class="label">材质</div><p>精选环保材料兼顾美观与实用性</p></div>
+    </div>
+    <h2>设计过程</h2>
+    <h3>概念探索</h3>
+    <p>通过大量草图推敲产品形态，在功能需求与美学追求之间找到平衡点。最终选择了圆润流畅的造型语言，使产品既现代又不失亲和力。</p>
+    <h3>解决方案</h3>
+    <p><strong>01</strong> &mdash; Rhino精细建模确保曲面质量</p>
+    <p><strong>02</strong> &mdash; Keyshot多材质渲染展示产品细节</p>
+    <p><strong>03</strong> &mdash; 多角度渲染呈现完整设计效果</p>
+  </div>
+  <div class="subpage-images">
+    <div class="subpage-img" style="aspect-ratio:16/9;background:linear-gradient(135deg,#636e72 0%,#2d3436 100%);color:rgba(255,255,255,.2);font-size:18px">咖啡机 &mdash; 正面渲染图</div>
+    <div class="subpage-img-row">
+      <div class="subpage-img" style="background:linear-gradient(135deg,#b2bec3 0%,#dfe6e9 100%);color:rgba(0,0,0,.15)">侧面 &mdash; 细节展示</div>
+      <div class="subpage-img" style="background:linear-gradient(135deg,#2d3436 0%,#636e72 100%);color:rgba(255,255,255,.2)">操作面板 &mdash; 交互设计</div>
+    </div>
+    <div class="subpage-img" style="aspect-ratio:16/9;background:linear-gradient(135deg,#dfe6e9 0%,#b2bec3 100%);color:rgba(0,0,0,.15);font-size:18px">多角度 &mdash; 渲染组合</div>
+  </div>
+  <div style="padding:60px 30px;max-width:1400px;margin:0 auto">
+    <a href="#" onclick="goHome();return false" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--white-60);text-decoration:none;transition:color .3s;cursor:none">&larr; 返回首页</a>
+  </div>
+</div>
+
+<!-- ==================== SUB-PAGE: 社区智能垃圾箱 ==================== -->
+<div class="subpage" id="subpage-ateliers">
+  <div style="position:fixed;top:20px;left:30px;z-index:200">
+    <a href="#" class="back-btn" onclick="goHome()" style="display:flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--white-60);transition:color .3s;cursor:none;text-decoration:none">
+      <svg width="23" height="19" viewBox="0 0 23 19" fill="none" style="transform:scaleX(-1)"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.095.179L21.166 8.25l1 1-1 1-8.071 8.071-1.478-1.478 6.593-6.593H.688V8.25h17.52L11.617 1.657 13.095.179z" fill="white"/></svg>
+      返回
+    </a>
+  </div>
+  <div class="subpage-hero">
+    <h1 class="subpage-title"><span class="gradient">社区智能垃圾箱</span></h1>
+    <div class="subpage-type">基于深度学习的智能垃圾分类系统 &mdash; 毕业设计</div>
+    <p class="subpage-desc">结合深度学习技术的社区智能垃圾箱设计，通过AI图像识别实现自动垃圾分类，配备用户友好的交互界面，提升社区居民垃圾分类的便利性和准确率。</p>
+    <div class="subpage-info">
+      <div class="subpage-info-item"><strong>类型</strong>毕业设计</div>
+      <div class="subpage-info-item"><strong>年份</strong>2025</div>
+      <div class="subpage-info-item"><strong>技术</strong>深度学习 + 工业设计</div>
+    </div>
+    <div class="subpage-role"><strong>职责：</strong>产品设计 / 工业设计 / UI设计 / 3D建模</div>
+  </div>
+  <div class="subpage-section">
+    <h2>设计目标</h2>
+    <div class="subpage-goals">
+      <div class="subpage-goal-item"><div class="num">01</div><div class="label">智能</div><p>利用深度学习实现高精度垃圾自动分类</p></div>
+      <div class="subpage-goal-item"><div class="num">02</div><div class="label">交互</div><p>设计直观易用的用户交互界面和操作流程</p></div>
+      <div class="subpage-goal-item"><div class="num">03</div><div class="label">造型</div><p>现代简约的外观设计融入社区环境</p></div>
+      <div class="subpage-goal-item"><div class="num">04</div><div class="label">实用</div><p>考虑实际部署场景的结构与功能优化</p></div>
+    </div>
+    <h2>技术方案</h2>
+    <h3>深度学习识别</h3>
+    <p>采用卷积神经网络(CNN)对垃圾图像进行分类识别，通过大量数据集训练提高识别准确率。系统可识别多种常见垃圾类型并自动分配到对应收集仓。</p>
+    <h3>解决方案</h3>
+    <p><strong>01</strong> &mdash; 触摸屏界面实时显示识别结果和操作引导</p>
+    <p><strong>02</strong> &mdash; 自动开盖机构配合分类结果精准投递</p>
+    <p><strong>03</strong> &mdash; 数据看板展示分类统计和环保贡献</p>
+  </div>
+  <div class="subpage-images">
+    <div class="subpage-img" style="aspect-ratio:16/9;background:linear-gradient(135deg,#00b894 0%,#00cec9 100%);color:rgba(255,255,255,.2);font-size:18px">智能垃圾箱 &mdash; 外观渲染</div>
+    <div class="subpage-img-row">
+      <div class="subpage-img" style="background:linear-gradient(135deg,#0984e3 0%,#74b9ff 100%);color:rgba(255,255,255,.2)">交互界面 &mdash; 操作流程</div>
+      <div class="subpage-img" style="background:linear-gradient(135deg,#6c5ce7 0%,#a29bfe 100%);color:rgba(255,255,255,.2)">内部结构 &mdash; 分类仓设计</div>
+    </div>
+    <div class="subpage-img" style="aspect-ratio:16/9;background:linear-gradient(135deg,#fdcb6e 0%,#e17055 100%);color:rgba(255,255,255,.2);font-size:18px">数据看板 &mdash; 统计可视化</div>
+    <div class="subpage-img-row">
+      <div class="subpage-img" style="background:linear-gradient(135deg,#636e72 0%,#2d3436 100%);color:rgba(255,255,255,.2)">三视图 &mdash; 工业设计图纸</div>
+      <div class="subpage-img" style="background:linear-gradient(135deg,#55efc4 0%,#00b894 100%);color:rgba(255,255,255,.2)">场景应用 &mdash; 社区部署</div>
+    </div>
+  </div>
+  <div style="padding:60px 30px;max-width:1400px;margin:0 auto">
+    <a href="#" onclick="goHome();return false" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--white-60);text-decoration:none;transition:color .3s;cursor:none">&larr; 返回首页</a>
+  </div>
+</div>
+
+<!-- SVG Gradients -->
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="loc-grad" x1="10.84" y1="0.63" x2="0.13" y2="1" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFC2"/><stop offset="1" stop-color="#30FF44"/></linearGradient></defs></svg>
+
+<script>
+// === Custom Cursor ===
+const cursor=document.getElementById('cursor'),dot=document.getElementById('cursorDot');
+let cx=0,cy=0,dx=0,dy=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY});
+function animCursor(){dx+=(cx-dx)*.15;dy+=(cy-dy)*.15;cursor.style.left=dx+'px';cursor.style.top=dy+'px';dot.style.left=cx+'px';dot.style.top=cy+'px';requestAnimationFrame(animCursor)}
+animCursor();
+document.querySelectorAll('a,button,.work-card,.btn-outline,.btn-footer,.btn-hire,.btn-hire-hero,.swiper-btn,.swiper-dot').forEach(el=>{el.addEventListener('mouseenter',()=>cursor.classList.add('hover'));el.addEventListener('mouseleave',()=>cursor.classList.remove('hover'))});
+
+// === Scroll Reveal ===
+const revealEls=document.querySelectorAll('[data-reveal]');
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target)}})},{threshold:.1});
+revealEls.forEach(el=>observer.observe(el));
+
+// === Word Reveal on Scroll ===
+function revealWords(containerId,offset=100){
+  const container=document.getElementById(containerId);
+  if(!container)return;
+  const words=container.querySelectorAll('.word');
+  words.forEach(w=>{
+    const rect=w.getBoundingClientRect();
+    if(rect.top<window.innerHeight-offset){w.classList.add('revealed')}
+  });
+}
+
+// === Line Animations ===
+function animateLines(){
+  document.querySelectorAll('.scroll-reveal').forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    if(rect.top<window.innerHeight*.9){el.classList.add('revealed')}
+  });
+  const aboutLine=document.getElementById('aboutBtnLine');
+  if(aboutLine){const r=aboutLine.getBoundingClientRect();if(r.top<window.innerHeight*.8)aboutLine.classList.add('animated')}
+  const sepLine=document.querySelector('.subtitle-line');
+  if(sepLine){const r=sepLine.getBoundingClientRect();if(r.top<window.innerHeight*.8)sepLine.classList.add('animated')}
+}
+
+// === Clients Items Reveal ===
+function revealClients(){
+  document.querySelectorAll('.clients-item').forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    const delay=parseInt(el.dataset.d)||0;
+    if(rect.top<window.innerHeight-50){
+      el.style.transitionDelay=delay*0.1+'s';
+      el.classList.add('revealed');
+    }
+  });
+}
+
+// === Scroll Handler ===
+window.addEventListener('scroll',()=>{
+  revealWords('subtitleText',80);
+  revealWords('workTitle',80);
+  revealWords('testimonialTitle',80);
+  revealWords('clientsTitle',80);
+  animateLines();
+  revealClients();
+});
+
+// Initial trigger
+setTimeout(()=>{
+  window.dispatchEvent(new Event('scroll'));
+},500);
+
+// === Mobile Menu ===
+const menuToggle=document.getElementById('menuToggle');
+const mobileMenu=document.getElementById('mobileMenu');
+menuToggle.addEventListener('click',()=>{
+  menuToggle.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mobile-link').forEach(link=>{
+  link.addEventListener('click',()=>{
+    menuToggle.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// === Swiper ===
+let currentSlide=0;
+const totalSlides=3;
+const track=document.getElementById('swiperTrack');
+const dots=document.querySelectorAll('.swiper-dot');
+
+function goToSlide(i){
+  currentSlide=i;
+  track.style.transform=`translateX(-${i*100}%)`;
+  dots.forEach((d,idx)=>d.classList.toggle('active',idx===i));
+}
+document.getElementById('swiperNext').addEventListener('click',()=>goToSlide((currentSlide+1)%totalSlides));
+document.getElementById('swiperPrev').addEventListener('click',()=>goToSlide((currentSlide-1+totalSlides)%totalSlides));
+dots.forEach(d=>d.addEventListener('click',()=>goToSlide(parseInt(d.dataset.i))));
+
+// Auto-play
+setInterval(()=>goToSlide((currentSlide+1)%totalSlides),6000);
+
+// === Back to Top ===
+document.querySelector('.back-top').addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});
+
+// === Smooth Scroll for anchor links ===
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    if(this.classList.contains('work-card'))return;
+    const href=this.getAttribute('href');
+    if(href==='#'||href==='#contact')return;
+    if(href==='#work'||href==='#clients'||href==='#about'){
+      e.preventDefault();
+      const target=document.querySelector(href);
+      if(target)target.scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
+
+// === Sub-page Navigation ===
+const pages=['panda','royaume','afdas','ateliers'];
+document.querySelectorAll('.work-card').forEach(card=>{
+  card.addEventListener('click',function(e){
+    e.preventDefault();
+    const page=this.dataset.page;
+    if(pages.includes(page))goToPage(page);
+  });
+});
+function goToPage(page){
+  document.getElementById('homepage').style.display='none';
+  mainHeader.style.transform='translateY(-100%)';
+  pages.forEach(p=>{
+    const el=document.getElementById('subpage-'+p);
+    if(el)el.classList.remove('active');
+  });
+  const target=document.getElementById('subpage-'+page);
+  if(target)target.classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome(){
+  pages.forEach(p=>{
+    const el=document.getElementById('subpage-'+p);
+    if(el)el.classList.remove('active');
+  });
+  document.getElementById('homepage').style.display='block';
+  mainHeader.style.transform='translateY(0)';
+  window.scrollTo(0,0);
+}
+
+// === Header Show/Hide on Scroll ===
+let lastScrollY=0;
+const mainHeader=document.getElementById('mainHeader');
+mainHeader.style.transition='transform .6s cubic-bezier(.91,.03,.12,1)';
+window.addEventListener('scroll',()=>{
+  // Only apply scroll behavior on homepage
+  if(document.getElementById('homepage').style.display==='none')return;
+  const currentScrollY=window.scrollY;
+  if(currentScrollY<50){
+    mainHeader.style.transform='translateY(0)';
+  } else if(currentScrollY>lastScrollY && currentScrollY>100){
+    mainHeader.style.transform='translateY(-100%)';
+  } else if(currentScrollY<lastScrollY){
+    mainHeader.style.transform='translateY(0)';
+  }
+  lastScrollY=currentScrollY;
+});
+
+// === Card Hover Parallax ===
+document.querySelectorAll('.work-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const rect=card.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width-.5;
+    const y=(e.clientY-rect.top)/rect.height-.5;
+    const border=card.querySelector('.card-border');
+    if(border){
+      border.style.transform=`translate(${x*8}px,${y*8}px)`;
+      border.style.transition='transform .3s var(--ease)';
+    }
+  });
+  card.addEventListener('mouseleave',()=>{
+    const border=card.querySelector('.card-border');
+    if(border){border.style.transform='';border.style.transition='transform .5s var(--ease)'}
+  });
+});
+
+console.log('Pauline Osmont Replica Loaded');
+</script>
+</body>
+</html>
